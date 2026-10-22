@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in – CloudFlix</title>
+<style>
+  :root {
+    --ink: #16213e;
+    --muted: #5b6785;
+    --line: #d5dbe8;
+    --paper: #ffffff;
+    --sky: #e9eefb;
+    --accent: #2f5bea;
+    --accent-dark: #2447c0;
+    --error: #c62d4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    font-family: "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, var(--sky) 0%, #cfdbf7 100%);
+  }
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 40px 32px 32px;
+    box-shadow: 0 20px 50px rgba(22, 33, 62, .15);
+  }
+  .brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    margin-bottom: 4px;
+  }
+  .brand span { color: var(--accent); }
+  .sub { color: var(--muted); margin-bottom: 28px; font-size: .95rem; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+  .field { margin-bottom: 18px; }
+  input[type="email"], input[type="password"], input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47, 91, 234, .2);
+  }
+  .pw { position: relative; }
+  .pw button {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: 0; cursor: pointer;
+    color: var(--accent); font-size: .85rem; font-weight: 600; padding: 6px;
+  }
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .88rem; margin-bottom: 22px;
+  }
+  .row label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .submit {
+    width: 100%;
+    padding: 13px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .submit:hover { background: var(--accent-dark); }
+  .submit:focus-visible { outline: 3px solid rgba(47, 91, 234, .4); outline-offset: 2px; }
+  .error { color: var(--error); font-size: .88rem; margin-bottom: 14px; min-height: 1.2em; }
+  .foot { text-align: center; margin-top: 24px; font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="brand">Cloud<span>Flix</span></h1>
+    <p class="sub">Sign in to keep watching.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" id="toggle" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label><input type="checkbox" name="remember"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <p class="error" id="error" role="alert"></p>
+      <button class="submit" type="submit">Sign in</button>
+    </form>
+
+    <p class="foot">New to CloudFlix? <a href="#">Create an account</a></p>
+  </main>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const pw = document.getElementById('password');
+  const toggle = document.getElementById('toggle');
+  const error = document.getElementById('error');
+
+  toggle.addEventListener('click', () => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    toggle.textContent = show ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      error.textContent = 'Enter a valid email address.';
+      return;
+    }
+    if (pw.value.length < 6) {
+      error.textContent = 'Password must be at least 6 characters.';
+      return;
+    }
+    error.textContent = '';
+    // TODO: send the data to your backend here
+    alert('Form is valid. Connect this to your backend to sign in.');
+  });
+</script>
+</body>
+</html>
